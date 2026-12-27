@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Robotics, Manipulation &amp; Sim-to-Real Transfer from First Principles — 5-Min Audio Brief &amp; NotebookLM Script</title>
+<meta name="description" content="Spoken 5-minute plain-English brief and downloadable NotebookLM study script covering all 10 chapters of Robotics, Manipulation &amp; Sim-to-Real Transfer."/>
+<meta property="og:title" content="Robotics, Manipulation &amp; Sim-to-Real Transfer — 5-Min Audio Brief"/>
+<meta property="og:description" content="Spoken 5-minute plain-English brief and downloadable NotebookLM study script covering all 10 chapters of Robotics, Manipulation &amp; Sim-to-Real Transfer."/>
+<meta property="og:type" content="website"/>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<link rel="manifest" href="manifest.webmanifest"/>
+<link rel="stylesheet" href="s2s/kit/s2s-tokens.css"/>
+<style>
+  @font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url('s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2')}
+  @font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url('s2s/fonts/fraunces-latin-400-italic.woff2') format('woff2')}
+  @font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url('s2s/fonts/inter-tight-latin-400-normal.woff2') format('woff2')}
+  @font-face{font-family:'Inter Tight';font-style:normal;font-weight:500 600;font-display:swap;src:url('s2s/fonts/inter-tight-latin-500-normal.woff2') format('woff2')}
+  @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url('s2s/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2')}
+  @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 600;font-display:swap;src:url('s2s/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2')}
+
+  :root {
+    --p2c-page: #f4ede1;
+    --p2c-paper: #fbf8f2;
+    --p2c-sand: #ece4d5;
+    --p2c-line: #dccfba;
+    --p2c-ink: #211a16;
+    --p2c-esp: #3a2e26;
+    --p2c-esp-2: #4a3a2f;
+    --p2c-mute: #54493f;
+    --p2c-rust: #9b4019;
+    --p2c-peach: #e3b98f;
+    --p2c-tint: #f5e6d3;
+    --p2c-on-dark: #f4ede1;
+    --p2c-on-dark-mute: #c9b8a2;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--p2c-page);
+    color: var(--p2c-ink);
+    font-family: "Inter Tight", system-ui, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  .s2s-wrap {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 28px 24px 64px;
+  }
+
+  /* Top navigation */
+  .s2s-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--p2c-line);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--p2c-mute);
+  }
+  .s2s-nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+  }
+  .s2s-nav a {
+    color: var(--p2c-rust);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .s2s-nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .s2s-nav a.is-active {
+    color: var(--p2c-esp);
+    background: var(--p2c-tint);
+    border: 1px solid var(--p2c-line);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  /* Hero */
+  .s2s-hero {
+    padding: 26px 0 22px;
+    border-bottom: 2px solid var(--p2c-esp);
+  }
+  .s2s-kicker {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--p2c-rust);
+    font-weight: 500;
+  }
+  .s2s-hero h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(28px, 4.2vw, 44px);
+    line-height: 1.12;
+    margin: 10px 0 12px;
+    color: var(--p2c-esp);
+  }
+  .s2s-sub {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 18px;
+    color: var(--p2c-mute);
+    margin: 0 0 14px;
+    line-height: 1.44;
+  }
+  .s2s-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: var(--p2c-esp);
+  }
+  .s2s-pill {
+    background: var(--p2c-paper);
+    border: 1px solid var(--p2c-line);
+    border-radius: 999px;
+    padding: 4px 11px;
+  }
+
+  /* Espresso Audio Player Bar */
+  .s2s-player {
+    background: var(--p2c-esp);
+    color: var(--p2c-on-dark);
+    border: 1px solid var(--p2c-esp-2);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin: 24px 0 26px;
+  }
+  .s2s-player-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 16px;
+    margin-bottom: 12px;
+  }
+  .s2s-player-kicker {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--p2c-peach);
+    font-weight: 500;
+  }
+  .s2s-player-status {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--p2c-on-dark-mute);
+  }
+  .s2s-progress-track {
+    height: 6px;
+    background: var(--p2c-esp-2);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .s2s-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--p2c-peach);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .s2s-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .s2s-pbtn {
+    appearance: none;
+    border: 1px solid rgba(227, 185, 143, 0.38);
+    background: var(--p2c-esp-2);
+    color: var(--p2c-on-dark);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 9px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+  }
+  .s2s-pbtn:hover {
+    border-color: var(--p2c-peach);
+  }
+  .s2s-pbtn-primary {
+    background: var(--p2c-rust);
+    border-color: var(--p2c-rust);
+    color: var(--p2c-paper);
+  }
+  .s2s-pbtn-primary:hover {
+    background: #b04b20;
+    border-color: #b04b20;
+  }
+  .s2s-pbtn-crema {
+    background: var(--p2c-peach);
+    border-color: var(--p2c-peach);
+    color: var(--p2c-ink);
+  }
+  .s2s-speed-group {
+    display: inline-flex;
+    align-items: center;
+    background: #2c221c;
+    border: 1px solid rgba(227, 185, 143, 0.28);
+    border-radius: 6px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .s2s-speed-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--p2c-on-dark-mute);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 6px 9px;
+    border-radius: 4px;
+    cursor: pointer;
+    min-height: 32px;
+  }
+  .s2s-speed-btn.is-active {
+    background: var(--p2c-peach);
+    color: var(--p2c-ink);
+    font-weight: 600;
+  }
+  .s2s-spacer {
+    flex: 1 1 auto;
+  }
+  .s2s-fallback-note {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    background: var(--p2c-esp-2);
+    border-left: 3px solid var(--p2c-peach);
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    color: var(--p2c-on-dark);
+    display: none;
+  }
+  .s2s-fallback-note.is-visible {
+    display: block;
+  }
+
+  /* Chapter Cards */
+  .s2s-chapters-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin: 8px 0 14px;
+  }
+  .s2s-chapters-hint {
+    font-size: 13.5px;
+    color: var(--p2c-mute);
+    margin: 0;
+  }
+  .s2s-ch-card {
+    background: var(--p2c-paper);
+    border: 1px solid var(--p2c-line);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin: 0 0 18px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .s2s-ch-card.is-speaking {
+    border-color: var(--p2c-rust);
+    box-shadow: 0 0 0 2px rgba(155, 64, 25, 0.16);
+  }
+  .s2s-ch-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .s2s-ch-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .s2s-ch-status {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--p2c-rust);
+    font-weight: 600;
+  }
+  .s2s-ch-btns {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .s2s-mini-btn {
+    appearance: none;
+    background: var(--p2c-sand);
+    color: var(--p2c-esp);
+    border: 1px solid var(--p2c-line);
+    border-radius: 6px;
+    padding: 6px 11px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .s2s-mini-btn:hover {
+    border-color: var(--p2c-rust);
+    color: var(--p2c-rust);
+  }
+  .s2s-ch-card.is-speaking .s2s-mini-btn {
+    background: var(--p2c-rust);
+    border-color: var(--p2c-rust);
+    color: var(--p2c-paper);
+  }
+  .s2s-mini-link {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: var(--p2c-rust);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .s2s-mini-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .s2s-ch-title {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.24;
+    margin: 4px 0 8px;
+    color: var(--p2c-esp);
+    cursor: pointer;
+  }
+  .s2s-ch-title:hover {
+    color: var(--p2c-rust);
+  }
+  .s2s-ch-sub {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 16.5px;
+    color: var(--p2c-mute);
+    margin: 0 0 14px;
+    line-height: 1.44;
+  }
+  .s2s-why-box {
+    background: var(--p2c-sand);
+    border-left: 4px solid var(--p2c-rust);
+    padding: 11px 15px;
+    border-radius: 0 6px 6px 0;
+    margin: 0 0 14px;
+  }
+  .s2s-why-label {
+    display: block;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    color: var(--p2c-rust);
+    letter-spacing: 0.08em;
+    margin-bottom: 3px;
+  }
+  .s2s-why-box p {
+    margin: 0;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 16px;
+    color: var(--p2c-esp);
+  }
+  .s2s-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+  }
+  .s2s-card {
+    background: var(--p2c-page);
+    border: 1px solid var(--p2c-line);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .s2s-card-rust {
+    border-left: 3px solid var(--p2c-rust);
+    background: var(--p2c-tint);
+  }
+  .s2s-card h3 {
+    margin: 0 0 5px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--p2c-esp);
+  }
+  .s2s-card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--p2c-ink);
+  }
+  .s2s-takeaway {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: var(--p2c-esp);
+    color: var(--p2c-paper);
+    border-radius: 6px;
+    font-size: 14px;
+  }
+  .s2s-takeaway strong {
+    color: var(--p2c-peach);
+  }
+
+  footer {
+    margin-top: 32px;
+    padding-top: 14px;
+    border-top: 1px solid var(--p2c-line);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: var(--p2c-mute);
+  }
+
+  @media (max-width: 640px) {
+    .s2s-wrap { padding: 20px 16px 48px; }
+    .s2s-player { padding: 16px; }
+    .s2s-ch-card { padding: 18px 16px; }
+    .s2s-spacer { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="s2s-wrap">
+  <nav class="s2s-nav" aria-label="Primary Navigation">
+    <span>ROBOTICS, MANIPULATION &amp; SIM-TO-REAL</span>
+    <div class="s2s-nav-links">
+      <a href="index.html">Overview</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="deck.html">Keynote Deck</a>
+      <a href="playground.html">Interactive Lab</a>
+      <a href="quiz.html">Mastery Check</a>
+      <a href="sources.html">Sources</a>
+      <a href="briefing.html" class="is-active" aria-current="page">Audio Brief</a>
+      <a href="cheatsheet.html">Cheat Sheet</a>
+    </div>
+  </nav>
+
+  <header class="s2s-hero">
+    <div class="s2s-kicker">5-MIN AUDIO BRIEF &amp; NOTEBOOKLM SCRIPT</div>
+    <h1>Robotics, Manipulation &amp; Sim-to-Real Transfer from First Principles</h1>
+    <p class="s2s-sub"><em>Moving a real hand through a cluttered room requires turning sight into safe angles, clean contact, steady motion, and hard safety stops.</em></p>
+    <div class="s2s-pills">
+      <span class="s2s-pill">10 Spoken Chapters</span>
+      <span class="s2s-pill">~5 Min Listen</span>
+      <span class="s2s-pill">Plain-Text Script Ready for NotebookLM</span>
+    </div>
+  </header>
+
+  <section class="s2s-player" aria-label="Browser Audio Player">
+    <div class="s2s-player-head">
+      <span class="s2s-player-kicker">BUILT-IN SPOKEN PLAYER · BROWSER VOICE</span>
+      <span class="s2s-player-status" id="s2sPlayerStatus">Ready · Chapter 01 of 10</span>
+    </div>
+    <div class="s2s-progress-track" aria-hidden="true">
+      <div class="s2s-progress-fill" id="s2sProgressFill"></div>
+    </div>
+    <div class="s2s-controls">
+      <button type="button" class="s2s-pbtn s2s-pbtn-primary" id="s2sPlayBtn">Listen Aloud</button>
+      <button type="button" class="s2s-pbtn" id="s2sStopBtn">Stop</button>
+      <div class="s2s-speed-group" role="group" aria-label="Playback Speed">
+        <button type="button" class="s2s-speed-btn" data-rate="0.9">0.9x</button>
+        <button type="button" class="s2s-speed-btn is-active" data-rate="1.0">1.0x</button>
+        <button type="button" class="s2s-speed-btn" data-rate="1.25">1.25x</button>
+        <button type="button" class="s2s-speed-btn" data-rate="1.5">1.5x</button>
+      </div>
+      <span class="s2s-spacer"></span>
+      <a class="s2s-pbtn" href="downloads/robotics-manipulation-sim2real-notebooklm-brief.txt" download>Download Script (.txt)</a>
+      <button type="button" class="s2s-pbtn" id="s2sCopyBtn">Copy Full Script</button>
+    </div>
+    <p class="s2s-fallback-note" id="s2sFallbackNote" role="status">
+      Your browser does not provide built-in speech playback here. Use Download Script (.txt) or Copy Full Script above to drop this brief into NotebookLM Audio Overviews or read offline.
+    </p>
+  </section>
+
+  <section aria-label="Spoken Chapters">
+    <div class="s2s-chapters-head">
+      <span class="s2s-kicker">CHAPTER-BY-CHAPTER SPOKEN SCRIPT</span>
+      <p class="s2s-chapters-hint">Click any chapter title or button to start listening from that point.</p>
+    </div>
+
+    <article class="s2s-ch-card" id="brief-01" data-ch-index="0">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 01</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="0">Listen from Chapter 01</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-01">Read Chapter 01 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="0">Five Plain Steps Explain Why Picking Up a Mug Is Harder Than Playing Chess</h2>
+      <p class="s2s-ch-sub"><em>Moving a real hand through a cluttered room requires turning sight into safe angles, clean contact, steady motion, and hard safety stops.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>Why can a computer beat the world chess champion yet still struggle to lift a ceramic mug from a crowded sink?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>A robot senses a scene, plans safe joint angles, makes physical contact, adjusts mid-motion, and obeys hard motor limits.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Treating physical contact as a clean board game hides glare, slip, cable drag, and sudden collisions until hardware breaks.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Master safe geometry, contact physics, chunked actions, varied practice, and hardware cutoffs before chasing larger robot models.</div>
+    </article>
+
+    <article class="s2s-ch-card" id="brief-02" data-ch-index="1">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 02</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="1">Listen from Chapter 02</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-02">Read Chapter 02 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="1">Turning a Target Grasp Into Safe Joint Angles Without Hitting the Table</h2>
+      <p class="s2s-ch-sub"><em>Reaching a mug handle is only half the problem; every elbow and wrist joint must stay within reach limits and clear nearby surfaces.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>Why can a valid hand target on a table still cause a robot elbow to smash into the tabletop or lock up mid-reach?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>A geometric solver converts a target hand pose into joint angles while checking every arm link against obstacles and joint stops.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Ignoring elbow clearance or joint limits sends the arm through tables or stalls motors near stretched straight-arm spots.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Never solve for finger placement alone; always check every arm link, cable limit, and surface buffer together.</div>
+    </article>
+
+    <article class="s2s-ch-card" id="brief-03" data-ch-index="2">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 03</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="2">Listen from Chapter 03</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-03">Read Chapter 03 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="2">Why Hard Contact Physics Breaks Smooth Simulation Predictions</h2>
+      <p class="s2s-ch-sub"><em>Touching a solid table flips forces from zero to huge in an instant, breaking smooth motion formulas unless physics engines model contact carefully.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>Why do smooth equations that predict free-air arm motion fail the moment a fingertip touches a solid block?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>Contact solvers compute normal push and sideways friction forces at each touch point so solid objects neither overlap nor explode.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Oversized time steps or crude spring walls let simulated parts tunnel through tables or vibrate violently during tight grasps.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Free-air motion is smooth, but real manipulation lives at sharp contact cliffs that demand accurate contact solvers and small time steps.</div>
+    </article>
+
+    <article class="s2s-ch-card" id="brief-04" data-ch-index="3">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 04</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="3">Listen from Chapter 04</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-04">Read Chapter 04 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="3">Predicting Short Action Chunks Stops Small Errors From Snowballing</h2>
+      <p class="s2s-ch-sub"><em>Choosing one tiny move at a time lets small mistakes pile up into unseen states, while predicting short overlapping chunks keeps motion steady.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>Why does a robot trained on clean human demos often drift off course and stall when it predicts one single frame at a time?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>The controller predicts a short block of future joint targets at once and blends overlapping predictions smoothly across time.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Single-step rules react to every tiny pixel wobble, piling up small offsets until the robot enters views it never saw.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Predict short overlapping action chunks instead of isolated single frames so small errors cannot snowball into total drift.</div>
+    </article>
+
+    <article class="s2s-ch-card" id="brief-05" data-ch-index="4">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 05</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="4">Listen from Chapter 05</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-05">Read Chapter 05 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="4">Choosing One Clean Path Around an Obstacle Beats Averaging Two Good Paths</h2>
+      <p class="s2s-ch-sub"><em>When two valid routes pass left and right of a post, averaging both paths drives straight into the post; generative action models commit to one clean route.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>Why does a standard error-averaging controller crash straight into an obstacle even when every training demonstration dodged it cleanly?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>A denoising policy starts from random noise and refines a full action sequence conditioned on the current camera view.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Averaging two opposite valid paths produces a single invalid path that collides directly with the obstacle between them.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Whenever a task allows two valid routes, commit to one clean sampled path instead of averaging opposing demonstrations.</div>
+    </article>
+
+    <article class="s2s-ch-card" id="brief-06" data-ch-index="5">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 06</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="5">Listen from Chapter 06</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-06">Read Chapter 06 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="5">Wrist Cameras and Force Sensors Fix Errors That Fixed Overhead Views Miss</h2>
+      <p class="s2s-ch-sub"><em>Overhead cameras lose sight of the grasp behind the robot arm itself, while wrist cameras and fingertip force sensors guide the final millimeters.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>Why does a sharp overhead camera still fail to guide a robot when inserting a plug or pinching a thin zip-tie?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>Overhead cameras plan coarse approach paths while wrist cameras and force sensors close the final few millimeters of alignment.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Relying solely on fixed overhead views leaves the fingers blind behind the forearm right when millimeter accuracy matters most.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Use overhead cameras for coarse approach, then hand off the final millimeters to wrist views and touch sensors.</div>
+    </article>
+
+    <article class="s2s-ch-card" id="brief-07" data-ch-index="6">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 07</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="6">Listen from Chapter 07</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-07">Read Chapter 07 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="6">Why Simulated Robots Fail on Real Floors — Friction, Delay, and Stiffness</h2>
+      <p class="s2s-ch-sub"><em>A controller tuned to one idealized simulator fails on real hardware because real rubber slips differently, signals arrive late, and cables add drag.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>Why can a robot controller score near one hundred percent in a physics simulator and immediately stumble on a real workbench?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>Hidden gaps in surface friction, signal delay, motor strength, and part stiffness break control rules fitted to one rigid simulator.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Overfitting a controller to one idealized virtual world hides delay and slip sensitivities until real motors shake or drop loads.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Treat simulation success as an early screening check; real transfer requires measuring friction, delay, gear slack, and stiffness directly.</div>
+    </article>
+
+    <article class="s2s-ch-card" id="brief-08" data-ch-index="7">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 08</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="7">Listen from Chapter 08</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-08">Read Chapter 08 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="7">Varying Physics During Practice Builds Control Rules That Survive Real Wear</h2>
+      <p class="s2s-ch-sub"><em>Randomizing mass, grip, lighting, and signal delay during virtual practice forces the controller to adapt online instead of memorizing one clean world.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>How can a robot trained purely inside a computer learn to handle dusty tables, worn gears, and unseen object weights on day one?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>Virtual practice varies mass, friction, lighting, and delay across episodes while an online module infers hidden physical traits from recent motion.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Randomizing too narrowly leaves real hardware outside practice bounds, while randomizing too wildly forces overly timid, slow control.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Vary physical settings across realistic hardware bounds during training and infer hidden friction or weight from recent motion online.</div>
+    </article>
+
+    <article class="s2s-ch-card" id="brief-09" data-ch-index="8">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 09</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="8">Listen from Chapter 09</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-09">Read Chapter 09 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="8">Hard Motor Speed and Force Cutoffs Protect People Before Software Decides</h2>
+      <p class="s2s-ch-sub"><em>Neural controllers can emit wild commands on strange camera frames; physical motor speed caps, force ceilings, and stop buttons enforce safety underneath.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>Why should a high-level robot policy never hold direct, unchecked authority over motor power and joint speed?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>A fast, independent hardware and firmware layer clips speed, force, and workspace bounds on every motor command before current flows.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Letting neural policies drive raw motor torque directly turns any single visual glitch into a fast, dangerous hardware strike.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Always place hard speed, force, workspace, and heartbeat cutoffs below learned software so no visual glitch can cause harm.</div>
+    </article>
+
+    <article class="s2s-ch-card" id="brief-10" data-ch-index="9">
+      <div class="s2s-ch-top">
+        <div class="s2s-ch-meta">
+          <span class="s2s-kicker">CHAPTER 10</span>
+          <span class="s2s-ch-status" aria-live="polite"></span>
+        </div>
+        <div class="s2s-ch-btns">
+          <button type="button" class="s2s-mini-btn s2s-play-ch" data-ch-index="9">Listen from Chapter 10</button>
+          <a class="s2s-mini-link" href="whitepaper.html#sec-10">Read Chapter 10 in Whitepaper &rarr;</a>
+        </div>
+      </div>
+      <h2 class="s2s-ch-title" data-ch-index="9">[3-5 Year Outlook] Tactile Force Loops and Hardware Safety Gates Through 2031</h2>
+      <p class="s2s-ch-sub"><em>Generalist vision-language-action models are expanding task breadth quickly, yet lasting real-world reliability through 2031 depends on dense touch sensing and verified safety layers.</em></p>
+      <div class="s2s-why-box">
+        <span class="s2s-why-label">WHY-QUESTION</span>
+        <p>What separates today&#x27;s impressive lab robot demos from dependable household and factory helpers over the next three to five years?</p>
+      </div>
+      <div class="s2s-grid-2">
+        <div class="s2s-card">
+          <h3>What Happens</h3>
+          <p>Broad vision-language-action models handle task intent and object choice while tactile force loops and hardware safety layers govern real contact.</p>
+        </div>
+        <div class="s2s-card s2s-card-rust">
+          <h3>Why It Breaks</h3>
+          <p>Scaling language-action model size alone without better fingertip force sensing leaves robots clumsy on fragile, slippery, or hidden-contact tasks.</p>
+        </div>
+      </div>
+      <div class="s2s-takeaway"><strong>Takeaway:</strong> Through 2031, real robot reliability will come from pairing generalist task models with dense touch loops and hard physical safety gates.</div>
+    </article>
+  </section>
+
+  <nav aria-label="Signal-Desk Constellation" style="margin-top:36px;padding:18px 20px;background:#ece4d5;border:1px solid #dccfba;border-radius:10px;font-family:'Inter Tight',system-ui,sans-serif;font-size:13px;line-height:1.6;"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6f5c4e;margin-bottom:10px;">SIGNAL-DESK CONSTELLATION · ALL ELEVEN LIVE SITES</div><div style="display:flex;flex-wrap:wrap;gap:8px;"><a href="https://mehtama1234.github.io/frontier-signal-atlas/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Research Atlas Hub</a><span style="font-weight:600;color:#9b4019;padding:3px 9px;border-radius:999px;background:#f5e6d3;border:1px solid #dccfba;">Robotics &amp; Sim-to-Real</span><a href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI for Systems</a><a href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI, Cognition &amp; Society</a><a href="https://mehtama1234.github.io/rl-first-principles/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Reinforcement Learning</a><a href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Language Models &amp; Reasoning</a><a href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Efficient AI &amp; Chips</a><a href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">Agent Harnesses &amp; Safety</a><a href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">AI for Biology &amp; Drugs</a><a href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">World Models &amp; Video</a><a href="https://mehtama1234.github.io/ai-for-rd-40-startups/" style="color:#3a2e26;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid #dccfba;background:#fbf8f2;" target="_blank" rel="noopener">40 Science AI Startups</a></div></nav>
+  <footer>Quiet Source Tracking: review_status: &quot;draft_awaiting_meaning_review&quot; · claims_allowed: false · Local lab simulations, published papers, and 3-to-5-year outlooks are tagged separately throughout.</footer>
+</div>
+
+<script>
+(function() {
+  var CHAPTERS = [
+    {"num": "01", "title": "Five Plain Steps Explain Why Picking Up a Mug Is Harder Than Playing Chess", "spoken": "Chapter 1. Five Plain Steps Explain Why Picking Up a Mug Is Harder Than Playing Chess. Moving a real hand through a cluttered room requires turning sight into safe angles, clean contact, steady motion, and hard safety stops. The core question. Why can a computer beat the world chess champion yet still struggle to lift a ceramic mug from a crowded sink? What happens. A robot senses a scene, plans safe joint angles, makes physical contact, adjusts mid-motion, and obeys hard motor limits. Why it breaks. Treating physical contact as a clean board game hides glare, slip, cable drag, and sudden collisions until hardware breaks. Takeaway. Master safe geometry, contact physics, chunked actions, varied practice, and hardware cutoffs before chasing larger robot models."},
+    {"num": "02", "title": "Turning a Target Grasp Into Safe Joint Angles Without Hitting the Table", "spoken": "Chapter 2. Turning a Target Grasp Into Safe Joint Angles Without Hitting the Table. Reaching a mug handle is only half the problem; every elbow and wrist joint must stay within reach limits and clear nearby surfaces. The core question. Why can a valid hand target on a table still cause a robot elbow to smash into the tabletop or lock up mid-reach? What happens. A geometric solver converts a target hand pose into joint angles while checking every arm link against obstacles and joint stops. Why it breaks. Ignoring elbow clearance or joint limits sends the arm through tables or stalls motors near stretched straight-arm spots. Takeaway. Never solve for finger placement alone; always check every arm link, cable limit, and surface buffer together."},
+    {"num": "03", "title": "Why Hard Contact Physics Breaks Smooth Simulation Predictions", "spoken": "Chapter 3. Why Hard Contact Physics Breaks Smooth Simulation Predictions. Touching a solid table flips forces from zero to huge in an instant, breaking smooth motion formulas unless physics engines model contact carefully. The core question. Why do smooth equations that predict free-air arm motion fail the moment a fingertip touches a solid block? What happens. Contact solvers compute normal push and sideways friction forces at each touch point so solid objects neither overlap nor explode. Why it breaks. Oversized time steps or crude spring walls let simulated parts tunnel through tables or vibrate violently during tight grasps. Takeaway. Free-air motion is smooth, but real manipulation lives at sharp contact cliffs that demand accurate contact solvers and small time steps."},
+    {"num": "04", "title": "Predicting Short Action Chunks Stops Small Errors From Snowballing", "spoken": "Chapter 4. Predicting Short Action Chunks Stops Small Errors From Snowballing. Choosing one tiny move at a time lets small mistakes pile up into unseen states, while predicting short overlapping chunks keeps motion steady. The core question. Why does a robot trained on clean human demos often drift off course and stall when it predicts one single frame at a time? What happens. The controller predicts a short block of future joint targets at once and blends overlapping predictions smoothly across time. Why it breaks. Single-step rules react to every tiny pixel wobble, piling up small offsets until the robot enters views it never saw. Takeaway. Predict short overlapping action chunks instead of isolated single frames so small errors cannot snowball into total drift."},
+    {"num": "05", "title": "Choosing One Clean Path Around an Obstacle Beats Averaging Two Good Paths", "spoken": "Chapter 5. Choosing One Clean Path Around an Obstacle Beats Averaging Two Good Paths. When two valid routes pass left and right of a post, averaging both paths drives straight into the post; generative action models commit to one clean route. The core question. Why does a standard error-averaging controller crash straight into an obstacle even when every training demonstration dodged it cleanly? What happens. A denoising policy starts from random noise and refines a full action sequence conditioned on the current camera view. Why it breaks. Averaging two opposite valid paths produces a single invalid path that collides directly with the obstacle between them. Takeaway. Whenever a task allows two valid routes, commit to one clean sampled path instead of averaging opposing demonstrations."},
+    {"num": "06", "title": "Wrist Cameras and Force Sensors Fix Errors That Fixed Overhead Views Miss", "spoken": "Chapter 6. Wrist Cameras and Force Sensors Fix Errors That Fixed Overhead Views Miss. Overhead cameras lose sight of the grasp behind the robot arm itself, while wrist cameras and fingertip force sensors guide the final millimeters. The core question. Why does a sharp overhead camera still fail to guide a robot when inserting a plug or pinching a thin zip-tie? What happens. Overhead cameras plan coarse approach paths while wrist cameras and force sensors close the final few millimeters of alignment. Why it breaks. Relying solely on fixed overhead views leaves the fingers blind behind the forearm right when millimeter accuracy matters most. Takeaway. Use overhead cameras for coarse approach, then hand off the final millimeters to wrist views and touch sensors."},
+    {"num": "07", "title": "Why Simulated Robots Fail on Real Floors — Friction, Delay, and Stiffness", "spoken": "Chapter 7. Why Simulated Robots Fail on Real Floors — Friction, Delay, and Stiffness. A controller tuned to one idealized simulator fails on real hardware because real rubber slips differently, signals arrive late, and cables add drag. The core question. Why can a robot controller score near one hundred percent in a physics simulator and immediately stumble on a real workbench? What happens. Hidden gaps in surface friction, signal delay, motor strength, and part stiffness break control rules fitted to one rigid simulator. Why it breaks. Overfitting a controller to one idealized virtual world hides delay and slip sensitivities until real motors shake or drop loads. Takeaway. Treat simulation success as an early screening check; real transfer requires measuring friction, delay, gear slack, and stiffness directly."},
+    {"num": "08", "title": "Varying Physics During Practice Builds Control Rules That Survive Real Wear", "spoken": "Chapter 8. Varying Physics During Practice Builds Control Rules That Survive Real Wear. Randomizing mass, grip, lighting, and signal delay during virtual practice forces the controller to adapt online instead of memorizing one clean world. The core question. How can a robot trained purely inside a computer learn to handle dusty tables, worn gears, and unseen object weights on day one? What happens. Virtual practice varies mass, friction, lighting, and delay across episodes while an online module infers hidden physical traits from recent motion. Why it breaks. Randomizing too narrowly leaves real hardware outside practice bounds, while randomizing too wildly forces overly timid, slow control. Takeaway. Vary physical settings across realistic hardware bounds during training and infer hidden friction or weight from recent motion online."},
+    {"num": "09", "title": "Hard Motor Speed and Force Cutoffs Protect People Before Software Decides", "spoken": "Chapter 9. Hard Motor Speed and Force Cutoffs Protect People Before Software Decides. Neural controllers can emit wild commands on strange camera frames; physical motor speed caps, force ceilings, and stop buttons enforce safety underneath. The core question. Why should a high-level robot policy never hold direct, unchecked authority over motor power and joint speed? What happens. A fast, independent hardware and firmware layer clips speed, force, and workspace bounds on every motor command before current flows. Why it breaks. Letting neural policies drive raw motor torque directly turns any single visual glitch into a fast, dangerous hardware strike. Takeaway. Always place hard speed, force, workspace, and heartbeat cutoffs below learned software so no visual glitch can cause harm."},
+    {"num": "10", "title": "[3-5 Year Outlook] Tactile Force Loops and Hardware Safety Gates Through 2031", "spoken": "Chapter 10. Three-to-five-year outlook. Tactile Force Loops and Hardware Safety Gates Through 2031. Generalist vision-language-action models are expanding task breadth quickly, yet lasting real-world reliability through 2031 depends on dense touch sensing and verified safety layers. The core question. What separates today's impressive lab robot demos from dependable household and factory helpers over the next three to five years? What happens. Broad vision-language-action models handle task intent and object choice while tactile force loops and hardware safety layers govern real contact. Why it breaks. Scaling language-action model size alone without better fingertip force sensing leaves robots clumsy on fragile, slippery, or hidden-contact tasks. Takeaway. Through 2031, real robot reliability will come from pairing generalist task models with dense touch loops and hard physical safety gates."}
+  ];
+
+  var FULL_SCRIPT = "Robotics, Manipulation & Sim-to-Real Transfer from First Principles — 5-Min Audio Brief & NotebookLM Script\nReview Gate: review_status: \"draft_awaiting_meaning_review\" | claims_allowed: false\nChapters: 10 | Format: Plain-English spoken study script\n========================================================================\n\nWelcome to the spoken brief for Robotics, Manipulation & Sim-to-Real Transfer from First Principles.\nThis script walks through all 10 chapters in plain English: the core question, what happens, why it breaks, and the takeaway.\n\nCHAPTER 01: Five Plain Steps Explain Why Picking Up a Mug Is Harder Than Playing Chess\nMoving a real hand through a cluttered room requires turning sight into safe angles, clean contact, steady motion, and hard safety stops.\n\nWhy-Question: Why can a computer beat the world chess champion yet still struggle to lift a ceramic mug from a crowded sink?\nWhat happens: A robot senses a scene, plans safe joint angles, makes physical contact, adjusts mid-motion, and obeys hard motor limits.\nWhy it breaks: Treating physical contact as a clean board game hides glare, slip, cable drag, and sudden collisions until hardware breaks.\nTakeaway: Master safe geometry, contact physics, chunked actions, varied practice, and hardware cutoffs before chasing larger robot models.\n\n------------------------------------------------------------------------\n\nCHAPTER 02: Turning a Target Grasp Into Safe Joint Angles Without Hitting the Table\nReaching a mug handle is only half the problem; every elbow and wrist joint must stay within reach limits and clear nearby surfaces.\n\nWhy-Question: Why can a valid hand target on a table still cause a robot elbow to smash into the tabletop or lock up mid-reach?\nWhat happens: A geometric solver converts a target hand pose into joint angles while checking every arm link against obstacles and joint stops.\nWhy it breaks: Ignoring elbow clearance or joint limits sends the arm through tables or stalls motors near stretched straight-arm spots.\nTakeaway: Never solve for finger placement alone; always check every arm link, cable limit, and surface buffer together.\n\n------------------------------------------------------------------------\n\nCHAPTER 03: Why Hard Contact Physics Breaks Smooth Simulation Predictions\nTouching a solid table flips forces from zero to huge in an instant, breaking smooth motion formulas unless physics engines model contact carefully.\n\nWhy-Question: Why do smooth equations that predict free-air arm motion fail the moment a fingertip touches a solid block?\nWhat happens: Contact solvers compute normal push and sideways friction forces at each touch point so solid objects neither overlap nor explode.\nWhy it breaks: Oversized time steps or crude spring walls let simulated parts tunnel through tables or vibrate violently during tight grasps.\nTakeaway: Free-air motion is smooth, but real manipulation lives at sharp contact cliffs that demand accurate contact solvers and small time steps.\n\n------------------------------------------------------------------------\n\nCHAPTER 04: Predicting Short Action Chunks Stops Small Errors From Snowballing\nChoosing one tiny move at a time lets small mistakes pile up into unseen states, while predicting short overlapping chunks keeps motion steady.\n\nWhy-Question: Why does a robot trained on clean human demos often drift off course and stall when it predicts one single frame at a time?\nWhat happens: The controller predicts a short block of future joint targets at once and blends overlapping predictions smoothly across time.\nWhy it breaks: Single-step rules react to every tiny pixel wobble, piling up small offsets until the robot enters views it never saw.\nTakeaway: Predict short overlapping action chunks instead of isolated single frames so small errors cannot snowball into total drift.\n\n------------------------------------------------------------------------\n\nCHAPTER 05: Choosing One Clean Path Around an Obstacle Beats Averaging Two Good Paths\nWhen two valid routes pass left and right of a post, averaging both paths drives straight into the post; generative action models commit to one clean route.\n\nWhy-Question: Why does a standard error-averaging controller crash straight into an obstacle even when every training demonstration dodged it cleanly?\nWhat happens: A denoising policy starts from random noise and refines a full action sequence conditioned on the current camera view.\nWhy it breaks: Averaging two opposite valid paths produces a single invalid path that collides directly with the obstacle between them.\nTakeaway: Whenever a task allows two valid routes, commit to one clean sampled path instead of averaging opposing demonstrations.\n\n------------------------------------------------------------------------\n\nCHAPTER 06: Wrist Cameras and Force Sensors Fix Errors That Fixed Overhead Views Miss\nOverhead cameras lose sight of the grasp behind the robot arm itself, while wrist cameras and fingertip force sensors guide the final millimeters.\n\nWhy-Question: Why does a sharp overhead camera still fail to guide a robot when inserting a plug or pinching a thin zip-tie?\nWhat happens: Overhead cameras plan coarse approach paths while wrist cameras and force sensors close the final few millimeters of alignment.\nWhy it breaks: Relying solely on fixed overhead views leaves the fingers blind behind the forearm right when millimeter accuracy matters most.\nTakeaway: Use overhead cameras for coarse approach, then hand off the final millimeters to wrist views and touch sensors.\n\n------------------------------------------------------------------------\n\nCHAPTER 07: Why Simulated Robots Fail on Real Floors — Friction, Delay, and Stiffness\nA controller tuned to one idealized simulator fails on real hardware because real rubber slips differently, signals arrive late, and cables add drag.\n\nWhy-Question: Why can a robot controller score near one hundred percent in a physics simulator and immediately stumble on a real workbench?\nWhat happens: Hidden gaps in surface friction, signal delay, motor strength, and part stiffness break control rules fitted to one rigid simulator.\nWhy it breaks: Overfitting a controller to one idealized virtual world hides delay and slip sensitivities until real motors shake or drop loads.\nTakeaway: Treat simulation success as an early screening check; real transfer requires measuring friction, delay, gear slack, and stiffness directly.\n\n------------------------------------------------------------------------\n\nCHAPTER 08: Varying Physics During Practice Builds Control Rules That Survive Real Wear\nRandomizing mass, grip, lighting, and signal delay during virtual practice forces the controller to adapt online instead of memorizing one clean world.\n\nWhy-Question: How can a robot trained purely inside a computer learn to handle dusty tables, worn gears, and unseen object weights on day one?\nWhat happens: Virtual practice varies mass, friction, lighting, and delay across episodes while an online module infers hidden physical traits from recent motion.\nWhy it breaks: Randomizing too narrowly leaves real hardware outside practice bounds, while randomizing too wildly forces overly timid, slow control.\nTakeaway: Vary physical settings across realistic hardware bounds during training and infer hidden friction or weight from recent motion online.\n\n------------------------------------------------------------------------\n\nCHAPTER 09: Hard Motor Speed and Force Cutoffs Protect People Before Software Decides\nNeural controllers can emit wild commands on strange camera frames; physical motor speed caps, force ceilings, and stop buttons enforce safety underneath.\n\nWhy-Question: Why should a high-level robot policy never hold direct, unchecked authority over motor power and joint speed?\nWhat happens: A fast, independent hardware and firmware layer clips speed, force, and workspace bounds on every motor command before current flows.\nWhy it breaks: Letting neural policies drive raw motor torque directly turns any single visual glitch into a fast, dangerous hardware strike.\nTakeaway: Always place hard speed, force, workspace, and heartbeat cutoffs below learned software so no visual glitch can cause harm.\n\n------------------------------------------------------------------------\n\nCHAPTER 10: [3-5 Year Outlook] Tactile Force Loops and Hardware Safety Gates Through 2031\nGeneralist vision-language-action models are expanding task breadth quickly, yet lasting real-world reliability through 2031 depends on dense touch sensing and verified safety layers.\n\nWhy-Question: What separates today's impressive lab robot demos from dependable household and factory helpers over the next three to five years?\nWhat happens: Broad vision-language-action models handle task intent and object choice while tactile force loops and hardware safety layers govern real contact.\nWhy it breaks: Scaling language-action model size alone without better fingertip force sensing leaves robots clumsy on fragile, slippery, or hidden-contact tasks.\nTakeaway: Through 2031, real robot reliability will come from pairing generalist task models with dense touch loops and hard physical safety gates.\n\n------------------------------------------------------------------------\n\nEnd of spoken brief. Source Tracking note: review_status: \"draft_awaiting_meaning_review\" | claims_allowed: false.\n";
+
+  var playBtn = document.getElementById("s2sPlayBtn");
+  var stopBtn = document.getElementById("s2sStopBtn");
+  var copyBtn = document.getElementById("s2sCopyBtn");
+  var statusEl = document.getElementById("s2sPlayerStatus");
+  var progressEl = document.getElementById("s2sProgressFill");
+  var fallbackEl = document.getElementById("s2sFallbackNote");
+  var speedBtns = Array.prototype.slice.call(document.querySelectorAll(".s2s-speed-btn"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".s2s-ch-card"));
+
+  var hasSpeech = (typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined");
+  var currentIndex = 0;
+  var rate = 1.0;
+  var isSpeaking = false;
+  var isPaused = false;
+  var runToken = 0;
+
+  if (!hasSpeech) {
+    fallbackEl.classList.add("is-visible");
+    playBtn.setAttribute("aria-disabled", "true");
+    statusEl.textContent = "Speech unavailable · Script ready to download or copy";
+  }
+
+  function pad2(n) {
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  function updateUI() {
+    var total = CHAPTERS.length;
+    for (var i = 0; i < cards.length; i++) {
+      var active = isSpeaking && i === currentIndex;
+      cards[i].classList.toggle("is-speaking", active);
+      var st = cards[i].querySelector(".s2s-ch-status");
+      if (st) {
+        st.textContent = active ? (isPaused ? "PAUSED" : "SPEAKING NOW") : "";
+      }
+    }
+    if (!hasSpeech) return;
+    if (isSpeaking) {
+      var pct = Math.round(((currentIndex + 1) / total) * 100);
+      progressEl.style.width = pct + "%";
+      statusEl.textContent = (isPaused ? "Paused" : "Speaking") + " · Chapter " + CHAPTERS[currentIndex].num + " of " + pad2(total) + " (" + rate + "x)";
+      playBtn.textContent = isPaused ? "Resume" : "Pause";
+    } else {
+      progressEl.style.width = "0%";
+      statusEl.textContent = "Ready · Chapter " + CHAPTERS[currentIndex].num + " of " + pad2(total);
+      playBtn.textContent = "Listen Aloud";
+    }
+  }
+
+  function speakFrom(index) {
+    if (!hasSpeech) {
+      fallbackEl.classList.add("is-visible");
+      return;
+    }
+    if (index < 0 || index >= CHAPTERS.length) {
+      stopSpeech();
+      return;
+    }
+    runToken += 1;
+    var token = runToken;
+    window.speechSynthesis.cancel();
+    currentIndex = index;
+    isSpeaking = true;
+    isPaused = false;
+    updateUI();
+
+    var utt = new SpeechSynthesisUtterance(CHAPTERS[index].spoken);
+    utt.rate = rate;
+    utt.onend = function() {
+      if (token !== runToken) return;
+      if (currentIndex + 1 < CHAPTERS.length) {
+        speakFrom(currentIndex + 1);
+      } else {
+        isSpeaking = false;
+        isPaused = false;
+        currentIndex = 0;
+        updateUI();
+        statusEl.textContent = "Finished · All " + pad2(CHAPTERS.length) + " chapters spoken";
+        progressEl.style.width = "100%";
+      }
+    };
+    utt.onerror = function() {
+      if (token !== runToken) return;
+      isSpeaking = false;
+      isPaused = false;
+      updateUI();
+    };
+    window.speechSynthesis.speak(utt);
+  }
+
+  function stopSpeech() {
+    runToken += 1;
+    if (hasSpeech) {
+      window.speechSynthesis.cancel();
+    }
+    isSpeaking = false;
+    isPaused = false;
+    currentIndex = 0;
+    updateUI();
+  }
+
+  playBtn.addEventListener("click", function() {
+    if (!hasSpeech) {
+      fallbackEl.classList.add("is-visible");
+      return;
+    }
+    if (!isSpeaking) {
+      speakFrom(currentIndex);
+    } else if (!isPaused) {
+      window.speechSynthesis.pause();
+      isPaused = true;
+      updateUI();
+    } else {
+      window.speechSynthesis.resume();
+      isPaused = false;
+      updateUI();
+    }
+  });
+
+  stopBtn.addEventListener("click", stopSpeech);
+
+  speedBtns.forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      rate = parseFloat(btn.getAttribute("data-rate")) || 1.0;
+      speedBtns.forEach(function(b) { b.classList.toggle("is-active", b === btn); });
+      if (isSpeaking && !isPaused) {
+        speakFrom(currentIndex);
+      } else {
+        updateUI();
+      }
+    });
+  });
+
+  document.querySelectorAll(".s2s-play-ch, .s2s-ch-title").forEach(function(el) {
+    el.addEventListener("click", function() {
+      var idx = parseInt(el.getAttribute("data-ch-index"), 10);
+      if (!isNaN(idx)) {
+        speakFrom(idx);
+      }
+    });
+  });
+
+  function showCopied() {
+    copyBtn.textContent = "Copied";
+    copyBtn.classList.add("s2s-pbtn-crema");
+    window.setTimeout(function() {
+      copyBtn.textContent = "Copy Full Script";
+      copyBtn.classList.remove("s2s-pbtn-crema");
+    }, 1800);
+  }
+
+  copyBtn.addEventListener("click", function() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(FULL_SCRIPT).then(showCopied, function() {
+        fallbackCopy();
+      });
+    } else {
+      fallbackCopy();
+    }
+  });
+
+  function fallbackCopy() {
+    var ta = document.createElement("textarea");
+    ta.value = FULL_SCRIPT;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    showCopied();
+  }
+
+  window.addEventListener("beforeunload", function() {
+    if (hasSpeech) {
+      window.speechSynthesis.cancel();
+    }
+  });
+
+  updateUI();
+})();
+</script>
+<script src="s2s/kit/s2s-jump.js" defer></script>
+</body>
+</html>

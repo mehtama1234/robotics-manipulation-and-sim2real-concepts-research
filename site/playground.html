@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Interactive Lab — Contact Force, Actuator Delay &amp; Sim-to-Real Gap Simulator</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<link rel="manifest" href="manifest.webmanifest"/>
+<link rel="stylesheet" href="s2s/kit/s2s-tokens.css"/>
+<script src="s2s/kit/s2s-jump.js" defer></script>
+<style>
+  @font-face { font-family:'Fraunces'; font-style:normal; font-weight:400; font-display:swap; src:url('s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family:'Fraunces'; font-style:italic; font-weight:400; font-display:swap; src:url('s2s/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
+  @font-face { font-family:'Inter Tight'; font-style:normal; font-weight:400; font-display:swap; src:url('s2s/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family:'Inter Tight'; font-style:normal; font-weight:500 600; font-display:swap; src:url('s2s/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family:'JetBrains Mono'; font-style:normal; font-weight:400; font-display:swap; src:url('s2s/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family:'JetBrains Mono'; font-style:normal; font-weight:500 600; font-display:swap; src:url('s2s/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+
+  :root {
+    --p2c-page: #f4ede1;
+    --p2c-paper: #fbf8f2;
+    --p2c-sand: #ece4d5;
+    --p2c-line: #dccfba;
+    --p2c-ink: #211a16;
+    --p2c-esp: #3a2e26;
+    --p2c-esp-2: #4a3a2f;
+    --p2c-mute: #54493f;
+    --p2c-rust: #9b4019;
+    --p2c-rust-dark: #7d3212;
+    --p2c-peach: #e3b98f;
+    --p2c-peach-deep: #d3a273;
+    --p2c-tint: #f5e6d3;
+    --p2c-mid: #8f7d69;
+    --p2c-on-dark: #f4ede1;
+    --p2c-on-dark-mute: #c9b8a2;
+  }
+
+  * { box-sizing: border-box; min-width: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--p2c-page);
+    color: var(--p2c-ink);
+    font-family: "Inter Tight", system-ui, sans-serif;
+    line-height: 1.58;
+    overflow-x: hidden;
+  }
+
+  .s2s-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 26px 22px 64px;
+  }
+
+  .s2s-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--p2c-line);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11.5px;
+    color: var(--p2c-mute);
+  }
+  .s2s-nav-brand {
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--p2c-esp);
+    white-space: nowrap;
+  }
+  .s2s-nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    align-items: center;
+  }
+  .s2s-nav-links a {
+    color: var(--p2c-mute);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 4px 2px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .s2s-nav-links a:hover {
+    color: var(--p2c-rust);
+  }
+  .s2s-nav-links a[aria-current="page"] {
+    color: var(--p2c-rust);
+    border-bottom-color: var(--p2c-rust);
+  }
+
+  .s2s-hero {
+    padding: 26px 0 22px;
+    border-bottom: 2px solid var(--p2c-esp);
+  }
+  .s2s-kicker {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--p2c-rust);
+    font-weight: 500;
+  }
+  .s2s-hero h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.1;
+    margin: 8px 0 10px;
+    color: var(--p2c-esp);
+  }
+  .s2s-sub {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 18px;
+    color: var(--p2c-mute);
+    margin: 0;
+    max-width: 72ch;
+    line-height: 1.44;
+  }
+
+  .lab-grid {
+    display: grid;
+    grid-template-columns: minmax(290px, 0.92fr) minmax(320px, 1.38fr);
+    gap: 20px;
+    margin: 24px 0 20px;
+    align-items: start;
+  }
+
+  .lab-panel {
+    background: var(--p2c-paper);
+    border: 1px solid var(--p2c-line);
+    border-radius: 10px;
+    padding: 20px 22px;
+    box-shadow: 5px 5px 0 rgba(58, 46, 38, 0.06);
+  }
+  .lab-panel h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 400;
+    font-size: 21px;
+    color: var(--p2c-esp);
+    margin: 4px 0 14px;
+    line-height: 1.22;
+  }
+
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .preset-btn {
+    flex: 1 1 135px;
+    min-height: 42px;
+    padding: 9px 14px;
+    border-radius: 7px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  }
+  .preset-btn:active { transform: translateY(1px); }
+  .preset-fail {
+    background: var(--p2c-rust);
+    color: var(--p2c-paper);
+    border-color: var(--p2c-rust);
+  }
+  .preset-fail:hover {
+    background: var(--p2c-rust-dark);
+  }
+  .preset-safe {
+    background: var(--p2c-esp);
+    color: var(--p2c-paper);
+    border-color: var(--p2c-esp);
+  }
+  .preset-safe:hover {
+    background: var(--p2c-esp-2);
+  }
+
+  .slider-group {
+    padding: 13px 14px;
+    background: var(--p2c-page);
+    border: 1px solid var(--p2c-line);
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+  .slider-group:last-of-type { margin-bottom: 0; }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .slider-head label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--p2c-esp);
+  }
+  .slider-val {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--p2c-rust);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .slider-hint {
+    font-size: 12.5px;
+    color: var(--p2c-mute);
+    margin: 7px 0 0;
+    line-height: 1.4;
+  }
+
+  input[type="range"].s2s-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--p2c-sand);
+    border: 1px solid var(--p2c-line);
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"].s2s-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--p2c-rust);
+    border: 2.5px solid var(--p2c-paper);
+    box-shadow: 0 1px 4px rgba(33, 26, 22, 0.35);
+    cursor: pointer;
+  }
+  input[type="range"].s2s-range::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--p2c-rust);
+    border: 2.5px solid var(--p2c-paper);
+    box-shadow: 0 1px 4px rgba(33, 26, 22, 0.35);
+    cursor: pointer;
+  }
+  input[type="range"].s2s-range:focus-visible {
+    outline: 2px solid var(--p2c-esp);
+    outline-offset: 3px;
+  }
+
+  .chart-wrap {
+    width: 100%;
+    overflow: hidden;
+  }
+  .chart-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .chart-cap {
+    margin: 10px 0 0;
+    font-size: 12.5px;
+    color: var(--p2c-mute);
+    line-height: 1.45;
+  }
+
+  .kpi-band {
+    background: var(--p2c-esp);
+    color: var(--p2c-on-dark);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin: 18px 0 20px;
+    border: 1px solid var(--p2c-esp-2);
+  }
+  .kpi-band .s2s-kicker { color: var(--p2c-peach); }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .kpi-tile {
+    background: var(--p2c-esp-2);
+    border: 1px solid rgba(227, 185, 143, 0.28);
+    border-radius: 8px;
+    padding: 13px 15px;
+  }
+  .kpi-tile .big {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 28px;
+    line-height: 1.1;
+    color: var(--p2c-peach);
+    display: block;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-tile .big.warn {
+    color: #f4b183;
+  }
+  .kpi-tile .lbl {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--p2c-on-dark);
+    display: block;
+    margin-top: 5px;
+  }
+  .kpi-tile small {
+    display: block;
+    margin-top: 5px;
+    font-size: 12.5px;
+    color: var(--p2c-on-dark-mute);
+    line-height: 1.38;
+  }
+
+  .diag-box {
+    background: var(--p2c-paper);
+    border: 1px solid var(--p2c-line);
+    border-left: 4px solid var(--p2c-rust);
+    border-radius: 0 10px 10px 0;
+    padding: 18px 22px;
+    margin: 18px 0 24px;
+  }
+  .diag-box.safe-state {
+    border-left-color: var(--p2c-esp);
+  }
+  .diag-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .diag-badge {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: var(--p2c-tint);
+    color: var(--p2c-rust);
+    border: 1px solid var(--p2c-peach-deep);
+  }
+  .diag-box.safe-state .diag-badge {
+    background: var(--p2c-sand);
+    color: var(--p2c-esp);
+    border-color: var(--p2c-line);
+  }
+  .diag-box h3 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 400;
+    font-size: 20px;
+    margin: 0 0 8px;
+    color: var(--p2c-esp);
+  }
+  .diag-box p {
+    margin: 0 0 12px;
+    font-size: 15px;
+    color: var(--p2c-ink);
+    line-height: 1.56;
+  }
+  .diag-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+  }
+  .diag-links a {
+    color: var(--p2c-rust);
+    text-decoration: none;
+    padding: 6px 11px;
+    border-radius: 6px;
+    background: var(--p2c-page);
+    border: 1px solid var(--p2c-line);
+    font-weight: 500;
+  }
+  .diag-links a:hover {
+    border-color: var(--p2c-rust);
+    background: var(--p2c-tint);
+  }
+
+  .ref-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+  }
+  .ref-card {
+    background: var(--p2c-paper);
+    border: 1px solid var(--p2c-line);
+    border-radius: 8px;
+    padding: 15px 17px;
+  }
+  .ref-card h4 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 400;
+    font-size: 16.5px;
+    margin: 4px 0 6px;
+    color: var(--p2c-esp);
+  }
+  .ref-card p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--p2c-mute);
+    line-height: 1.46;
+  }
+
+  footer {
+    margin-top: 38px;
+    padding-top: 14px;
+    border-top: 1px solid var(--p2c-line);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: var(--p2c-mute);
+    line-height: 1.55;
+  }
+
+  @media (max-width: 860px) {
+    .lab-grid { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ref-strip { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .s2s-wrap { padding: 18px 14px 48px; }
+    .lab-panel { padding: 16px 15px; }
+    .kpi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="s2s-wrap">
+  <nav class="s2s-nav" aria-label="Primary site navigation">
+    <span class="s2s-nav-brand">ROBOTICS, MANIPULATION &amp; SIM-TO-REAL</span>
+    <div class="s2s-nav-links">
+      <a href="index.html">Overview</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="deck.html">Keynote Deck</a>
+      <a href="playground.html" aria-current="page">Interactive Lab</a>
+      <a href="quiz.html">Mastery Check</a>
+      <a href="sources.html">Sources</a>
+      <a href="briefing.html">Audio Brief</a>
+      <a href="cheatsheet.html">Cheat Sheet</a>
+    </div>
+  </nav>
+
+  <header class="s2s-hero">
+    <div class="s2s-kicker">INTERACTIVE LAB · [INTERACTIVE ILLUSTRATION]</div>
+    <h1>Contact Force, Actuator Delay &amp; Sim-to-Real Gap Simulator</h1>
+    <p class="s2s-sub">Drag the three physical sliders below to watch how signal delay, dusty surfaces, and heavier payloads break an unrandomized simulator policy—and how varied practice plus fingertip force checks hold real-floor grasp success steady.</p>
+  </header>
+
+  <main>
+    <section class="lab-grid" aria-label="Simulator controls and live chart">
+      <div class="lab-panel">
+        <div class="s2s-kicker">PHYSICAL WORKBENCH CONTROLS</div>
+        <h2>Test Delay, Wear &amp; Practice Range</h2>
+
+        <div class="preset-row" role="group" aria-label="Scenario presets">
+          <button type="button" class="preset-btn preset-fail" id="btnFail">Show Failure Mode</button>
+          <button type="button" class="preset-btn preset-safe" id="btnSafe">Show Safe Fix</button>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-head">
+            <label for="sliderDelay">Actuator &amp; Camera Delay</label>
+            <span class="slider-val" id="valDelay">45 ms</span>
+          </div>
+          <input type="range" id="sliderDelay" class="s2s-range" min="0" max="120" step="5" value="45"/>
+          <p class="slider-hint">Time between a real finger touch and the camera frame plus motor response (0 to 120 ms).</p>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-head">
+            <label for="sliderShift">Real-World Friction &amp; Mass Shift</label>
+            <span class="slider-val" id="valShift">35%</span>
+          </div>
+          <input type="range" id="sliderShift" class="s2s-range" min="0" max="80" step="5" value="35"/>
+          <p class="slider-hint">How far real dusty grip, worn rubber pads, and heavier objects drift from virtual settings (0 to 80%).</p>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-head">
+            <label for="sliderRand">Training Physics Randomization &amp; Force Feedback</label>
+            <span class="slider-val" id="valRand">70%</span>
+          </div>
+          <input type="range" id="sliderRand" class="s2s-range" min="0" max="100" step="5" value="70"/>
+          <p class="slider-hint">Breadth of virtual mass, grip, and delay practice paired with live fingertip touch checks (0 to 100%).</p>
+        </div>
+      </div>
+
+      <div class="lab-panel">
+        <div class="s2s-kicker">LIVE REAL-FLOOR TRIAL CURVE · 100 CONSECUTIVE GRASPS</div>
+        <h2>Real-Floor Grasp Success Rate Across 100 Trials</h2>
+        <div class="chart-wrap">
+          <svg id="simChart" viewBox="0 0 640 280" width="640" height="280" role="img" aria-label="Real-Floor Grasp Success Rate across 100 trials comparing Randomized plus Force-Checked Policy against Unrandomized Open-Loop Sim Policy">
+            <rect x="0" y="0" width="640" height="280" rx="6" fill="#fbf8f2"/>
+
+            <!-- Fixed Top Legend Bar (Zero overlap with curves) -->
+            <line x1="62" y1="20" x2="86" y2="20" stroke="#3a2e26" stroke-width="3" stroke-linecap="round"/>
+            <text id="legRand" x="94" y="24" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#3a2e26">Randomized + Force-Checked: 77%</text>
+
+            <line x1="358" y1="20" x2="382" y2="20" stroke="#9b4019" stroke-width="2.6" stroke-dasharray="6 4" stroke-linecap="round"/>
+            <text id="legOpen" x="390" y="24" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="#9b4019">Unrandomized Open-Loop: 48%</text>
+
+            <!-- Plot Frame -->
+            <rect x="62" y="42" width="552" height="190" fill="#f4ede1" stroke="#dccfba" stroke-width="1"/>
+
+            <!-- Horizontal Gridlines & Y-Axis Labels -->
+            <line x1="62" y1="42" x2="614" y2="42" stroke="#dccfba" stroke-width="1"/>
+            <text x="54" y="46" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#54493f">100%</text>
+
+            <line x1="62" y1="89.5" x2="614" y2="89.5" stroke="#dccfba" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="54" y="93.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#54493f">75%</text>
+
+            <line x1="62" y1="137" x2="614" y2="137" stroke="#dccfba" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="54" y="141" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#54493f">50%</text>
+
+            <line x1="62" y1="184.5" x2="614" y2="184.5" stroke="#dccfba" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="54" y="188.5" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#54493f">25%</text>
+
+            <line x1="62" y1="232" x2="614" y2="232" stroke="#3a2e26" stroke-width="1.2"/>
+            <text x="54" y="236" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#54493f">0%</text>
+
+            <!-- Vertical Gridlines & X-Axis Labels -->
+            <line x1="62" y1="42" x2="62" y2="232" stroke="#3a2e26" stroke-width="1.2"/>
+            <text x="62" y="250" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#54493f">1</text>
+
+            <line x1="200" y1="42" x2="200" y2="232" stroke="#dccfba" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="200" y="250" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#54493f">25</text>
+
+            <line x1="338" y1="42" x2="338" y2="232" stroke="#dccfba" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="338" y="250" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#54493f">50</text>
+
+            <line x1="476" y1="42" x2="476" y2="232" stroke="#dccfba" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="476" y="250" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#54493f">75</text>
+
+            <line x1="614" y1="42" x2="614" y2="232" stroke="#dccfba" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="614" y="250" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#54493f">100</text>
+
+            <!-- Axis Titles -->
+            <text x="338" y="271" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#3a2e26">Real-World Workbench Trials (Wear, Dust &amp; Warming Motors)</text>
+            <text x="16" y="137" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#3a2e26" transform="rotate(-90 16 137)">Grasp Success (%)</text>
+
+            <!-- Shaded Transfer Gain Band -->
+            <path id="gapArea" d="" fill="#e3b98f" fill-opacity="0.28"/>
+
+            <!-- Dynamic Policy Curves -->
+            <path id="pathOpen" d="" fill="none" stroke="#9b4019" stroke-width="2.6" stroke-dasharray="7 5" stroke-linejoin="round" stroke-linecap="round"/>
+            <path id="pathRand" d="" fill="none" stroke="#3a2e26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+
+            <!-- End Markers -->
+            <circle id="dotOpen" cx="614" cy="140" r="4.5" fill="#fbf8f2" stroke="#9b4019" stroke-width="2.4"/>
+            <circle id="dotRand" cx="614" cy="86" r="5" fill="#3a2e26" stroke="#fbf8f2" stroke-width="2"/>
+          </svg>
+        </div>
+        <p class="chart-cap">Shaded warm crema band shows real-floor grasps saved by pairing varied virtual physics practice with live fingertip force feedback.</p>
+      </div>
+    </section>
+
+    <section class="kpi-band" aria-label="Live simulation readouts">
+      <div class="s2s-kicker">LIVE WORKBENCH READOUTS AT TRIAL 100</div>
+      <div class="kpi-grid">
+        <div class="kpi-tile">
+          <span class="big" id="kpiRand">77%</span>
+          <span class="lbl">Randomized + Force-Checked</span>
+          <small>Real-floor grasp rate after 100 trials with wear and slip.</small>
+        </div>
+        <div class="kpi-tile">
+          <span class="big warn" id="kpiOpen">48%</span>
+          <span class="lbl">Unrandomized Open-Loop</span>
+          <small>Single-world simulator policy running without touch checks.</small>
+        </div>
+        <div class="kpi-tile">
+          <span class="big" id="kpiGain">+29 pts</span>
+          <span class="lbl">Sim-to-Real Transfer Gain</span>
+          <small>Extra real-world grasps rescued by varied practice and touch.</small>
+        </div>
+        <div class="kpi-tile">
+          <span class="big" id="kpiRisk">Moderate</span>
+          <span class="lbl">Contact Overshoot &amp; Slip Risk</span>
+          <small id="kpiRiskNote">Delay and grip drift require active fingertip correction.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="diag-box" id="diagBox" aria-live="polite">
+      <div class="diag-head">
+        <span class="s2s-kicker">PLAIN-ENGLISH DIAGNOSIS</span>
+        <span class="diag-badge" id="diagBadge">ACTIVE ADAPTATION RANGE</span>
+      </div>
+      <h3 id="diagTitle">Varied practice and fingertip touch checks are holding off real-world drift</h3>
+      <p id="diagText">With 45 ms of camera-to-motor delay and 35% friction and mass shift, the unrandomized simulator policy starts mistiming contact and drops steadily as rubber pads wear. Because you kept training randomization and force feedback at 70%, the arm adjusts its grip from recent motion history and catches slip before objects fall.</p>
+      <div class="diag-links">
+        <a href="whitepaper.html#sec-07">Read Ch 07 · Why Sim Robots Fail</a>
+        <a href="whitepaper.html#sec-08">Read Ch 08 · Varying Physics in Practice</a>
+        <a href="whitepaper.html#sec-09">Read Ch 09 · Hard Motor Cutoffs</a>
+        <a href="quiz.html">Take the 8-Question Mastery Check &rarr;</a>
+      </div>
+    </section>
+
+    <section class="ref-strip" aria-label="Three physical rules behind this simulator">
+      <div class="ref-card">
+        <div class="s2s-kicker">RULE 01 · SIGNAL DELAY</div>
+        <h4>Late Frames Turn Clean Contact Into Impact</h4>
+        <p>When camera images and motor commands lag by tens of milliseconds, an open-loop arm keeps pushing after the fingers already hit a solid surface.</p>
+      </div>
+      <div class="ref-card">
+        <div class="s2s-kicker">RULE 02 · GRIP &amp; WEIGHT SHIFT</div>
+        <h4>Dusty Tables Break Memorized Timing</h4>
+        <p>A policy fitted to one clean simulator memorizes fixed friction and mass. Real rubber wear, dust, and heavier payloads pull it off course fast.</p>
+      </div>
+      <div class="ref-card">
+        <div class="s2s-kicker">RULE 03 · VARIED PRACTICE + TOUCH</div>
+        <h4>Adapt Online, Then Clamp Motor Limits</h4>
+        <p>Practicing across varied mass, grip, and delay forces online adaptation, while hardware speed and force cutoffs protect people when visual glitches strike.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Quiet Source Tracking · review_status: "draft_awaiting_meaning_review" · claims_allowed: false · [Interactive Illustration] — Illustrative physics response curve grounded in Chapters 03, 07, 08, and 09 of the canonical first-principles guide; not measured hardware bench data.
+  </footer>
+</div>
+
+<script>
+(function () {
+  var sliderDelay = document.getElementById('sliderDelay');
+  var sliderShift = document.getElementById('sliderShift');
+  var sliderRand = document.getElementById('sliderRand');
+
+  var valDelay = document.getElementById('valDelay');
+  var valShift = document.getElementById('valShift');
+  var valRand = document.getElementById('valRand');
+
+  var pathOpen = document.getElementById('pathOpen');
+  var pathRand = document.getElementById('pathRand');
+  var gapArea = document.getElementById('gapArea');
+  var dotOpen = document.getElementById('dotOpen');
+  var dotRand = document.getElementById('dotRand');
+  var legRand = document.getElementById('legRand');
+  var legOpen = document.getElementById('legOpen');
+
+  var kpiRand = document.getElementById('kpiRand');
+  var kpiOpen = document.getElementById('kpiOpen');
+  var kpiGain = document.getElementById('kpiGain');
+  var kpiRisk = document.getElementById('kpiRisk');
+  var kpiRiskNote = document.getElementById('kpiRiskNote');
+
+  var diagBox = document.getElementById('diagBox');
+  var diagBadge = document.getElementById('diagBadge');
+  var diagTitle = document.getElementById('diagTitle');
+  var diagText = document.getElementById('diagText');
+
+  var btnFail = document.getElementById('btnFail');
+  var btnSafe = document.getElementById('btnSafe');
+
+  var X0 = 62, X1 = 614, Y0 = 232, Y1 = 42;
+
+  function clamp(v, lo, hi) {
+    return Math.max(lo, Math.min(hi, v));
+  }
+
+  function toX(u) {
+    return X0 + u * (X1 - X0);
+  }
+
+  function toY(pct) {
+    return Y0 - (pct / 100) * (Y0 - Y1);
+  }
+
+  function computeCurves(d, s, r) {
+    var openPts = [];
+    var randPts = [];
+    var protection = r / 100;
+    var steps = 40;
+
+    for (var i = 0; i <= steps; i++) {
+      var u = i / steps;
+      var wearBase = 6 + 0.095 * d + 0.155 * s;
+
+      var openStart = 95 - 0.30 * d - 0.44 * s - 0.0014 * d * s;
+      var openWear = wearBase * Math.pow(u, 0.86);
+      var openRipple = 1.0 * Math.sin(u * 10.5);
+      var openVal = clamp(openStart - openWear + openRipple, 5, 98);
+
+      var effD = d * (1 - 0.78 * protection);
+      var effS = s * (1 - 0.82 * protection);
+      var randStart = 96.5 - 0.30 * effD - 0.44 * effS - 0.0012 * effD * effS;
+      var randWear = wearBase * (1 - 0.84 * protection) * Math.pow(u, 0.86);
+      var onlineBoost = protection * 2.4 * (1 - Math.exp(-5 * u));
+      var randRipple = 0.65 * Math.cos(u * 9.0);
+      var randVal = clamp(randStart - randWear + onlineBoost + randRipple, 6, 98);
+
+      if (randVal < openVal) {
+        randVal = openVal;
+      }
+
+      openPts.push({ u: u, x: toX(u), y: toY(openVal), pct: openVal });
+      randPts.push({ u: u, x: toX(u), y: toY(randVal), pct: randVal });
+    }
+    return { openPts: openPts, randPts: randPts };
+  }
+
+  function buildLinePath(pts) {
+    var parts = [];
+    for (var i = 0; i < pts.length; i++) {
+      parts.push((i === 0 ? 'M' : 'L') + pts[i].x.toFixed(1) + ' ' + pts[i].y.toFixed(1));
+    }
+    return parts.join(' ');
+  }
+
+  function buildGapArea(randPts, openPts) {
+    var parts = [];
+    for (var i = 0; i < randPts.length; i++) {
+      parts.push((i === 0 ? 'M' : 'L') + randPts[i].x.toFixed(1) + ' ' + randPts[i].y.toFixed(1));
+    }
+    for (var j = openPts.length - 1; j >= 0; j--) {
+      parts.push('L' + openPts[j].x.toFixed(1) + ' ' + openPts[j].y.toFixed(1));
+    }
+    parts.push('Z');
+    return parts.join(' ');
+  }
+
+  function update() {
+    var d = Number(sliderDelay.value);
+    var s = Number(sliderShift.value);
+    var r = Number(sliderRand.value);
+
+    valDelay.textContent = d + ' ms';
+    valShift.textContent = s + '%';
+    valRand.textContent = r + '%';
+
+    var res = computeCurves(d, s, r);
+    var lastOpen = Math.round(res.openPts[res.openPts.length - 1].pct);
+    var lastRand = Math.round(res.randPts[res.randPts.length - 1].pct);
+    var gain = Math.max(0, lastRand - lastOpen);
+
+    pathOpen.setAttribute('d', buildLinePath(res.openPts));
+    pathRand.setAttribute('d', buildLinePath(res.randPts));
+    gapArea.setAttribute('d', buildGapArea(res.randPts, res.openPts));
+
+    var endOpenPt = res.openPts[res.openPts.length - 1];
+    var endRandPt = res.randPts[res.randPts.length - 1];
+    dotOpen.setAttribute('cx', endOpenPt.x.toFixed(1));
+    dotOpen.setAttribute('cy', endOpenPt.y.toFixed(1));
+    dotRand.setAttribute('cx', endRandPt.x.toFixed(1));
+    dotRand.setAttribute('cy', endRandPt.y.toFixed(1));
+
+    legRand.textContent = 'Randomized + Force-Checked: ' + lastRand + '%';
+    legOpen.textContent = 'Unrandomized Open-Loop: ' + lastOpen + '%';
+
+    kpiRand.textContent = lastRand + '%';
+    kpiOpen.textContent = lastOpen + '%';
+    kpiGain.textContent = '+' + gain + ' pts';
+
+    if (lastRand >= 82) {
+      kpiRisk.textContent = 'Low';
+      kpiRisk.className = 'big';
+      kpiRiskNote.textContent = 'Touch feedback catches slip early; hardware cutoffs stay ready.';
+      diagBox.className = 'diag-box safe-state';
+      diagBadge.textContent = 'SAFE TRANSFER ENVELOPE';
+      diagTitle.textContent = 'Varied practice and live touch sensing keep real-floor grasps steady';
+      diagText.textContent = 'With ' + d + ' ms of signal delay and ' + s + '% friction and mass shift, the randomized policy with force feedback finishes at ' + lastRand + '% after 100 real trials—beating the unrandomized open-loop policy (' + lastOpen + '%) by ' + gain + ' points. Broad virtual practice stops brittle memorization while fingertip checks catch slip before loads drop.';
+    } else if (lastRand < 55 || r < 30) {
+      kpiRisk.textContent = 'High';
+      kpiRisk.className = 'big warn';
+      kpiRiskNote.textContent = 'Severe overshoot and slip; hardware speed and force caps must trip.';
+      diagBox.className = 'diag-box';
+      diagBadge.textContent = 'REALITY-GAP FAILURE MODE';
+      diagTitle.textContent = 'Unchecked delay and surface drift are breaking both contact timing and grip';
+      diagText.textContent = 'At ' + d + ' ms delay, ' + s + '% friction and mass shift, and only ' + r + '% physics randomization and force feedback, real-floor grasp success falls to ' + lastRand + '% (and ' + lastOpen + '% open-loop). Late camera frames push fingers too far into solid tables while dusty surfaces cause immediate slip. Widen virtual physics variation, add wrist force checks, and keep hard motor cutoffs active underneath.';
+    } else {
+      kpiRisk.textContent = 'Moderate';
+      kpiRisk.className = 'big';
+      kpiRiskNote.textContent = 'Delay and grip drift require active fingertip correction.';
+      diagBox.className = 'diag-box';
+      diagBadge.textContent = 'PARTIAL ADAPTATION RANGE';
+      diagTitle.textContent = 'Force feedback helps, but tighter delay or wider virtual practice is still needed';
+      diagText.textContent = 'With ' + d + ' ms delay and ' + s + '% friction and mass shift, the randomized plus force-checked policy holds ' + lastRand + '% at trial 100 compared to ' + lastOpen + '% for the unrandomized open-loop rule (+' + gain + ' points). Raising practice variation and fingertip force feedback—or cutting camera-to-motor delay—pushes real-floor reliability above 85%.';
+    }
+  }
+
+  sliderDelay.addEventListener('input', update);
+  sliderShift.addEventListener('input', update);
+  sliderRand.addEventListener('input', update);
+
+  btnFail.addEventListener('click', function () {
+    sliderDelay.value = 95;
+    sliderShift.value = 65;
+    sliderRand.value = 10;
+    update();
+  });
+
+  btnSafe.addEventListener('click', function () {
+    sliderDelay.value = 20;
+    sliderShift.value = 30;
+    sliderRand.value = 90;
+    update();
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>

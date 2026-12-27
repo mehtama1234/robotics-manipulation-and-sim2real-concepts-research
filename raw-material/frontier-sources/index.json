@@ -1,0 +1,23 @@
+{
+  "course_slug": "robotics-manipulation-sim2real",
+  "title": "Robotics, Manipulation & Sim-to-Real Transfer from First Principles",
+  "sources": [
+    {
+      "file": "robotics-sota-pillars-and-arxiv-digest.md",
+      "sha256": "ed748a4a3fb42cb67789ca5049c3afc240b5ef0bf66b74f48f6f6d78e7857da1",
+      "bytes": 4223,
+      "pillars": 4,
+      "verified_references": 8,
+      "anchors": [
+        "MIT 6.4210 (https://manipulation.csail.mit.edu/)",
+        "MuJoCo (Todorov, Erez, Tassa, IROS 2012)",
+        "Diffusion Policy (arXiv:2303.04137)",
+        "ACT / ALOHA (arXiv:2304.13705)",
+        "RMA (arXiv:2107.04034)",
+        "Dynamics Randomization (arXiv:1710.06537)",
+        "RT-2 (arXiv:2307.15818)",
+        "OpenVLA (arXiv:2406.09246)"
+      ]
+    }
+  ]
+}
